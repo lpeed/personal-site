@@ -48,6 +48,17 @@ function populateContent() {
       .join('');
   }
 
+  // --- 此刻 NOW ---
+  const nowList = document.getElementById('nowList');
+  if (nowList && SITE.now && SITE.now.items) {
+    nowList.innerHTML = SITE.now.items.map(item =>
+      '<div class="now-item">' +
+        '<span class="now-item-label">' + item.label + '</span>' +
+        '<span class="now-item-text">' + item.text + '</span>' +
+      '</div>'
+    ).join('');
+  }
+
   // --- 经历时间线 ---
   const timeline = document.getElementById('timeline');
   if (timeline && SITE.experience) {
@@ -80,7 +91,10 @@ function populateContent() {
   if (projectsGrid && SITE.projects) {
     projectsGrid.innerHTML = SITE.projects.map(p => {
       const visualClass = 'project-visual-' + (p.visual || 1);
-      return '<a href="#" class="project-card" data-cursor="view" data-fade-up>' +
+      const href = p.link || '#';
+      // 外链新标签页打开，并防止反向标签劫持
+      const linkAttrs = p.link ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return '<a href="' + href + '"' + linkAttrs + ' class="project-card" data-cursor="view" data-fade-up>' +
         '<div class="project-card-inner">' +
           '<div class="project-card-visual ' + visualClass + '">' +
             '<div class="project-card-glow"></div>' +
@@ -104,10 +118,16 @@ function populateContent() {
 
 /* ============================================
    NOTES RENDERING — 首页卡片 + 列表页
-   静态 content.js 和数据库笔记共用这两个渲染函数。
-   数据库笔记带 id，卡片链接到 note.html?id=xxx 详情页；
-   静态示例笔记没有正文，链接到 notes.html 列表页。
+   笔记数据全部来自 content.js 的 SITE.notes（纯静态，不再依赖数据库）。
+   每条笔记带 id，卡片链接到 note.html?id=xxx 详情页。
    ============================================ */
+/* 阅读时长估算：中文约 400 字/分钟，英文约 200 词/分钟 */
+function readingMinutes(text) {
+  const cnChars = (text || '').match(/[一-龥]/g);
+  const enWords = (text || '').replace(/[一-龥]/g, ' ').match(/[a-zA-Z0-9]+/g);
+  return Math.max(1, Math.round((cnChars ? cnChars.length : 0) / 400 + (enWords ? enWords.length : 0) / 200));
+}
+
 function renderHomeNotes(list) {
   const notesGrid = document.getElementById('notesGrid');
   if (!notesGrid || !list || list.length === 0) return;
@@ -128,9 +148,18 @@ function renderHomeNotes(list) {
   }).join('');
 }
 
-function renderNotesList(list) {
+function renderNotesList(list, fromFilter) {
   const notesList = document.querySelector('.notes-list');
   if (!notesList || !list) return;
+
+  if (list.length === 0) {
+    notesList.innerHTML =
+      '<div class="notes-empty">' +
+        '<div class="notes-empty-title">' + (fromFilter ? '没有匹配的笔记' : '还没有发布的笔记') + '</div>' +
+        '<div class="notes-empty-sub">' + (fromFilter ? '换个关键词或标签试试。' : '第一篇正在酝酿中。') + '</div>' +
+      '</div>';
+    return;
+  }
 
   notesList.innerHTML = list.map(n => {
     const inner =
@@ -141,6 +170,7 @@ function renderNotesList(list) {
       '<div class="note-item-body">' +
         '<div class="note-item-tags">' +
           '<span class="note-item-tag">' + n.tag + '</span>' +
+          '<span class="note-item-reading">约 ' + readingMinutes(n.content) + ' 分钟</span>' +
         '</div>' +
         '<h2 class="note-item-title">' + n.title + '</h2>' +
         '<p class="note-item-excerpt">' + n.excerpt + '</p>' +
@@ -154,25 +184,57 @@ function renderNotesList(list) {
   }).join('');
 }
 
-/* 先用静态内容渲染，保证页面秒开 */
-renderHomeNotes(typeof SITE !== 'undefined' ? SITE.notes : []);
-renderNotesList(typeof SITE !== 'undefined' ? SITE.notes : []);
+/* ---- 笔记页：搜索 + 标签筛选 ----
+   notesCache 保存当前全集（来自 content.js），
+   筛选只作用在列表页，不影响首页卡片。 */
+let notesCache = [];
+let notesFilter = { q: '', tag: '' };
 
-/* 如果配置了数据库，用在线笔记替换静态内容 */
-async function upgradeNotesFromDB() {
-  if (typeof DB === 'undefined' || !DB.ready) return;
-  const needsNotes = document.getElementById('notesGrid') || document.querySelector('.notes-list');
-  if (!needsNotes) return;
-  try {
-    const notes = await DB.listPublished();
-    if (!notes || notes.length === 0) return;
-    renderHomeNotes(notes);
-    renderNotesList(notes);
-  } catch (e) {
-    console.warn('读取在线笔记失败，保留静态内容', e);
-  }
+function setNotesCache(list) {
+  notesCache = list || [];
+  renderTagChips(notesCache);
+  applyNotesFilter();
 }
-upgradeNotesFromDB();
+
+function renderTagChips(list) {
+  const tagsEl = document.getElementById('notesTags');
+  if (!tagsEl) return;
+  const tags = [];
+  list.forEach(n => { if (n.tag && tags.indexOf(n.tag) === -1) tags.push(n.tag); });
+  tagsEl.innerHTML = '<button class="notes-tag-chip active" data-tag="">全部</button>' +
+    tags.map(t => '<button class="notes-tag-chip" data-tag="' + t + '">' + t + '</button>').join('');
+  tagsEl.querySelectorAll('.notes-tag-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tagsEl.querySelectorAll('.notes-tag-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      notesFilter.tag = btn.getAttribute('data-tag');
+      applyNotesFilter();
+    });
+  });
+}
+
+function applyNotesFilter() {
+  if (!document.querySelector('.notes-list')) return;
+  let list = notesCache;
+  if (notesFilter.tag) list = list.filter(n => n.tag === notesFilter.tag);
+  if (notesFilter.q) {
+    list = list.filter(n => ((n.title || '') + ' ' + (n.excerpt || '')).toLowerCase().indexOf(notesFilter.q) !== -1);
+  }
+  renderNotesList(list, true);
+}
+
+const notesSearchEl = document.getElementById('notesSearch');
+if (notesSearchEl) {
+  notesSearchEl.addEventListener('input', () => {
+    notesFilter.q = notesSearchEl.value.trim().toLowerCase();
+    applyNotesFilter();
+  });
+}
+
+/* 笔记全部来自 content.js，纯静态渲染，无需数据库 */
+const allNotes = (typeof SITE !== 'undefined' && SITE.notes) ? SITE.notes : [];
+renderHomeNotes(allNotes);
+setNotesCache(allNotes);
 
   // --- 联系方式 ---
   const contactEmail = document.getElementById('contactEmail');
