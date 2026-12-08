@@ -48,6 +48,22 @@ function populateContent() {
       .join('');
   }
 
+  // --- 首页右侧主推作品卡 ---
+  const feature = document.getElementById('heroFeature');
+  if (feature && SITE.heroFeature) {
+    const f = SITE.heroFeature;
+    const img = document.getElementById('heroFeatureImg');
+    if (img) { img.src = f.image || ''; img.alt = f.title || '主推作品'; }
+    const titleEl = document.getElementById('heroFeatureTitle');
+    if (titleEl) titleEl.textContent = f.title || '';
+    const labelEl = document.getElementById('heroFeatureLabel');
+    if (labelEl) labelEl.textContent = f.label || 'FEATURED WORK';
+    if (f.link) feature.href = f.link;
+    else { feature.href = '#projects'; feature.removeAttribute('target'); }
+  } else if (feature) {
+    feature.style.display = 'none';
+  }
+
   // --- 此刻 NOW ---
   const nowList = document.getElementById('nowList');
   if (nowList && SITE.now && SITE.now.items) {
@@ -94,12 +110,18 @@ function populateContent() {
       const href = p.link || '#';
       // 外链新标签页打开，并防止反向标签劫持
       const linkAttrs = p.link ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return '<a href="' + href + '"' + linkAttrs + ' class="project-card" data-cursor="view" data-fade-up>' +
-        '<div class="project-card-inner">' +
-          '<div class="project-card-visual ' + visualClass + '">' +
+      // 有 image 的项目显示真实截图；无图保持原渐变+图标
+      const visual = p.image
+        ? '<div class="project-card-visual project-card-has-image">' +
+            '<img src="' + p.image + '" alt="' + (p.title || '') + ' 截图" loading="lazy">' +
+          '</div>'
+        : '<div class="project-card-visual ' + visualClass + '">' +
             '<div class="project-card-glow"></div>' +
             '<span class="project-card-icon">' + (p.icon || '◆') + '</span>' +
-          '</div>' +
+          '</div>';
+      return '<a href="' + href + '"' + linkAttrs + ' class="project-card" data-cursor="view" data-fade-up>' +
+        '<div class="project-card-inner">' +
+          visual +
           '<div class="project-card-body">' +
             '<div class="project-card-meta">' +
               '<span class="project-card-type">' + p.type + '</span>' +

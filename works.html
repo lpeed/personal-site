@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品集 — 1peed</title>
+  <meta name="description" content="三个案例：个人网站、Steam 上架的音乐可视化壁纸、以及一套 AI 协作规范。">
+  <meta property="og:title" content="作品集 — 1peed">
+  <meta property="og:description" content="三个案例，说明我怎么把一个想法变成能用的产品。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%234A7BA6'/></svg>">
+
+  <style>
+    .works-page {
+      padding-top: 120px;
+      padding-bottom: 7rem;
+      min-height: 100vh;
+      background: var(--bg-cream);
+    }
+    .works-container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .works-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.875rem; color: var(--text-mid);
+      text-decoration: none; margin-bottom: 2.5rem;
+      transition: color 0.3s var(--ease);
+    }
+    .works-back:hover { color: var(--accent); }
+
+    .works-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .works-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+    }
+    .works-lead {
+      font-size: 1.0625rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      max-width: 620px;
+      margin-bottom: 4rem;
+    }
+
+    /* 能力边界 */
+    .boundary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--bg-cream-3);
+      border: 1px solid var(--bg-cream-3);
+      border-radius: 0.9rem;
+      overflow: hidden;
+      margin-bottom: 5rem;
+    }
+    .boundary-col { background: var(--bg-cream-2); padding: 1.5rem 1.75rem; }
+    .boundary-col h3 {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      color: var(--text-mid);
+      font-weight: 500;
+      margin: 0 0 0.9rem;
+      text-transform: uppercase;
+    }
+    .boundary-col.mine h3 { color: var(--accent); }
+    .boundary-col ul { list-style: none; margin: 0; padding: 0; }
+    .boundary-col li {
+      font-size: 0.9375rem;
+      color: var(--text-dark);
+      padding: 0.35rem 0;
+      line-height: 1.6;
+    }
+    .boundary-col li::before {
+      content: '—';
+      color: var(--text-light);
+      margin-right: 0.5rem;
+    }
+    .boundary-col.mine li::before { content: '●'; color: var(--accent); font-size: 0.5rem; vertical-align: middle; }
+
+    /* 案例 */
+    .case {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--bg-cream-3);
+    }
+    .case:first-of-type { border-top: none; }
+
+    .case-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .case-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+    .case-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin: 0;
+    }
+    .case-year {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-left: auto;
+    }
+    .case-role {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .case-body.reverse { grid-template-columns: 1fr 1.15fr; }
+    .case-body.reverse .case-media { order: 2; }
+
+    .case-media {
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 1px solid var(--bg-cream-3);
+      background: var(--bg-cream-2);
+      box-shadow: 0 12px 34px rgba(27, 40, 51, 0.08);
+    }
+    .case-media img { width: 100%; display: block; }
+
+    .case-text h4 {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      color: var(--text-light);
+      font-weight: 500;
+      margin: 0 0 0.5rem;
+      text-transform: uppercase;
+    }
+    .case-text p {
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin: 0 0 1.4rem;
+    }
+    .case-text ul {
+      list-style: none;
+      margin: 0 0 1.4rem;
+      padding: 0;
+    }
+    .case-text li {
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--text-mid);
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+    .case-text li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.62em;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+    .case-result {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--bg-cream-3);
+    }
+    .case-stat { display: flex; flex-direction: column; gap: 0.15rem; }
+    .case-stat strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .case-stat span {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    /* 用户反馈故事 */
+    .case-story {
+      margin-top: 2.25rem;
+      padding: 1.75rem 2rem;
+      background: var(--bg-cream-2);
+      border-radius: 0.9rem;
+      border-left: 3px solid var(--accent);
+    }
+    .case-story h4 {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 1.1rem;
+      text-transform: uppercase;
+    }
+    .case-story p {
+      font-size: 0.9375rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin: 0 0 0.85rem;
+    }
+    .case-story p b { color: var(--text-dark); font-weight: 600; }
+    .case-story .case-lesson {
+      margin: 1.2rem 0 0;
+      padding-top: 1.1rem;
+      border-top: 1px dashed var(--bg-cream-3);
+      color: var(--text-dark);
+    }
+
+    /* 纯文字案例 */
+    .case-plain .case-text { max-width: 760px; }
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin: 0 0 1.5rem;
+    }
+    .rule-item {
+      background: var(--bg-cream-2);
+      border-radius: 0.6rem;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--text-mid);
+    }
+    .rule-item b { color: var(--text-dark); font-weight: 600; display: block; margin-bottom: 0.2rem; font-size: 0.8125rem; }
+
+    .works-footer {
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--bg-cream-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .works-footer p { font-size: 0.9375rem; color: var(--text-mid); margin: 0; }
+    .works-footer a {
+      font-size: 0.875rem; color: var(--accent);
+      text-decoration: none; border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .boundary { grid-template-columns: 1fr; }
+      .case-body, .case-body.reverse { grid-template-columns: 1fr; gap: 1.5rem; }
+      .case-body.reverse .case-media { order: 0; }
+      .rule-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="grain"></div>
+
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav-logo" data-cursor="hover"><span class="nav-logo-mark"></span></a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link" data-cursor="hover"><span class="nav-link-num">01</span> 关于</a>
+      <a href="index.html#experience" class="nav-link" data-cursor="hover"><span class="nav-link-num">02</span> 经历</a>
+      <a href="works.html" class="nav-link active" data-cursor="hover"><span class="nav-link-num">03</span> 作品</a>
+      <a href="notes.html" class="nav-link" data-cursor="hover"><span class="nav-link-num">04</span> 笔记</a>
+      <a href="books.html" class="nav-link" data-cursor="hover"><span class="nav-link-num">05</span> 书单</a>
+      <a href="index.html#contact" class="nav-link" data-cursor="hover"><span class="nav-link-num">06</span> 联系</a>
+    </div>
+    <div class="nav-menu-btn" id="navMenuBtn"><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#about" class="mobile-menu-link"><span>01</span>关于</a>
+    <a href="index.html#experience" class="mobile-menu-link"><span>02</span>经历</a>
+    <a href="works.html" class="mobile-menu-link"><span>03</span>作品</a>
+    <a href="notes.html" class="mobile-menu-link"><span>04</span>笔记</a>
+    <a href="books.html" class="mobile-menu-link"><span>05</span>书单</a>
+    <a href="index.html#contact" class="mobile-menu-link"><span>06</span>联系</a>
+  </div>
+
+  <section class="works-page">
+    <div class="works-container">
+      <a href="index.html" class="works-back" data-cursor="hover">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>返回首页</span>
+      </a>
+
+      <span class="works-eyebrow">PORTFOLIO · 2026</span>
+      <h1 class="works-title">做出来的<br>东西</h1>
+      <p class="works-lead">三个案例。每个都写清了同一件事：哪些是我做的，哪些是工具做的。我认为在 AI 已经能写代码的今天，判断力比执行力更稀缺——所以下面这些，重点都在「我怎么想、怎么选、怎么验收」。</p>
+
+      <div class="boundary">
+        <div class="boundary-col mine">
+          <h3>我负责的</h3>
+          <ul>
+            <li>需求定义：把模糊想法拆成可执行项</li>
+            <li>方案决策：在多个选项里收敛并说明理由</li>
+            <li>验收测试：发现问题、描述问题、判断是否修好</li>
+            <li>流程设计：缩短重复劳动，降低出错概率</li>
+          </ul>
+        </div>
+        <div class="boundary-col">
+          <h3>工具负责的</h3>
+          <ul>
+            <li>代码编写：HTML / CSS / JavaScript</li>
+            <li>命令执行：部署、版本管理</li>
+            <li>资料检索与初稿生成</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 案例 1 -->
+      <article class="case">
+        <div class="case-head">
+          <span class="case-num">01</span>
+          <h2 class="case-title">个人网站 · lpeed.top</h2>
+          <span class="case-year">2026.09 – 至今</span>
+        </div>
+        <p class="case-role">角色：需求定义、视觉决策、验收测试</p>
+
+        <div class="case-body">
+          <div class="case-media">
+            <img src="images/site-home.jpg" alt="个人网站首页截图" loading="lazy">
+          </div>
+          <div class="case-text">
+            <h4>背景与目标</h4>
+            <p>这个项目只有两个明确目标：<b>一是作为简历的载体，二是一个能展示自己做过什么的窗口</b>。所以刻意不做功能堆砌——页面少、加载快、内容集中在一个文件里，改起来不费劲。市面模板都不合适：要么太花，要么没有能承载长文本的结构。</p>
+
+            <h4>我做了什么</h4>
+            <ul>
+              <li>从 9 个视觉参考方案中筛出 3 个，说明每个的取舍理由，最终定稿 1 个方向</li>
+              <li>逐轮验收：指出首页留白失衡、文字对比度不足、示例内容与事实不符</li>
+              <li>把全站内容收敛到单一配置文件——改一处即可发布，不需要动结构</li>
+            </ul>
+
+            <h4>结果</h4>
+            <div class="case-result">
+              <div class="case-stat"><strong>3</strong><span>个页面</span></div>
+              <div class="case-stat"><strong>116</strong><span>本书单</span></div>
+              <div class="case-stat"><strong>1 个文件</strong><span>维护全部内容</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 案例 2 -->
+      <article class="case">
+        <div class="case-head">
+          <span class="case-num">02</span>
+          <h2 class="case-title">音乐可视化壁纸</h2>
+          <span class="case-year">2026 · Steam 创意工坊</span>
+        </div>
+        <p class="case-role">角色：功能定义、用户反馈处理、问题定位</p>
+
+        <div class="case-body reverse">
+          <div class="case-media">
+            <img src="images/we-wallpaper-main.jpg" alt="音乐可视化壁纸实机效果" loading="lazy">
+          </div>
+          <div class="case-text">
+            <h4>背景</h4>
+            <p>市面上的桌面壁纸，要么只有频谱没有歌词，要么歌词不同步。我想做一个能同时显示封面、频谱和滚动歌词的壁纸。</p>
+
+            <h4>我做了什么</h4>
+            <ul>
+              <li>定义功能优先级：封面光晕 → 频谱 → 歌词 → 待机时钟</li>
+              <li>49 个版本的迭代里持续反馈问题：待机判定误触发、资源加载失败、播放器兼容异常</li>
+              <li>做技术取舍：判断双图层方案结构不稳定，决定整体拆除重做，而不是继续打补丁</li>
+              <li>从用户视角写使用说明：给出「30 秒自检」流程，把最常见的失败原因前置</li>
+            </ul>
+
+            <h4>结果</h4>
+            <div class="case-result">
+              <div class="case-stat"><strong>153</strong><span>人订阅</span></div>
+              <div class="case-stat"><strong>16</strong><span>人收藏</span></div>
+              <div class="case-stat"><strong>4</strong><span>个播放器兼容</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-story">
+          <h4>一次真实的用户反馈：我判断错了，然后推翻了它</h4>
+          <p><b>反馈：</b>朋友在 B 站网页看视频、同时后台 QQ 音乐放着歌，壁纸显示的却是 B 站的封面和搜错的歌词。</p>
+          <p><b>第一次判断（错的）：</b>我以为是媒体源优先级问题，尝试让壁纸改优先级、屏蔽视频源。改了很长时间没解决，还发现一个更麻烦的事实——QQ 客户端在系统媒体会话里的优先级始终低于 B 站。当时的结论是「同时播放解决不了，这是技术瓶颈」，于是先发布了一个「暂停视频就正常」的版本。</p>
+          <p><b>推翻自己：</b>几天后重新处理这件事，我先做的是删掉冗余功能、把方案重新列出来判断可行性——而不是继续在原来的方向上硬改。这次发现问题的本质不是「优先级争不过」，而是<b>我把问题定义错了</b>：系统媒体会话本来就不告诉壁纸「这条媒体来自哪个应用」，去争优先级是一条死路。</p>
+          <p><b>真正的解法：</b>换一条路——把「带完整歌曲信息的源」和「只有标题的视频源」分成两条轨道，视频播放时冻结上一首歌、视频停止立即恢复。用户不需要手动关视频。</p>
+          <p class="case-lesson">这件事让我确认了一件事：<b>定位问题的能力，比解决问题的能力更关键。</b>把问题归因为「技术瓶颈」，往往是因为还没找到真正的问题。</p>
+        </div>
+      </article>
+
+      <!-- 案例 3 -->
+      <article class="case case-plain">
+        <div class="case-head">
+          <span class="case-num">03</span>
+          <h2 class="case-title">AI 协作规范</h2>
+          <span class="case-year">2026</span>
+        </div>
+        <p class="case-role">角色：规则制定与质量把控</p>
+
+        <div class="case-text">
+          <h4>问题</h4>
+          <p>用 AI 做东西的过程中，反复遇到三类问题：生成不存在的事实（虚构我没做过的能力）、自作主张改设计方向、改完不核验就宣布完成。返工率高，而且每次都要重新纠正一遍。</p>
+
+          <h4>我建立的四条规则</h4>
+          <div class="rule-grid">
+            <div class="rule-item"><b>不编造</b>未经验证的信息不写进成品，宁可留空。</div>
+            <div class="rule-item"><b>先讨论</b>方案确定前不动手，避免做完再推翻。</div>
+            <div class="rule-item"><b>先验证</b>先看效果再上线，不靠转述判断结果。</div>
+            <div class="rule-item"><b>可回滚</b>每次改动保留上一版，出问题能退回。</div>
+          </div>
+
+          <h4>结果</h4>
+          <p>返工次数明显下降，交付变得可预期。更重要的是：这套规则让「用 AI 做事」从碰运气变成了可复制的流程——这也是我认为自己在 AI 协作上最实在的经验。</p>
+        </div>
+      </article>
+
+      <div class="works-footer">
+        <p>想了解某个案例的更多细节，可以邮件联系。</p>
+        <a href="mailto:2361802209@qq.com">2361802209@qq.com →</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

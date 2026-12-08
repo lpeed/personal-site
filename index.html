@@ -50,9 +50,10 @@
     <div class="nav-links">
       <a href="#about" class="nav-link" data-cursor="hover"><span class="nav-link-num">01</span> 关于</a>
       <a href="#experience" class="nav-link" data-cursor="hover"><span class="nav-link-num">02</span> 经历</a>
-      <a href="#projects" class="nav-link" data-cursor="hover"><span class="nav-link-num">03</span> 作品</a>
+      <a href="works.html" class="nav-link" data-cursor="hover"><span class="nav-link-num">03</span> 作品</a>
       <a href="#notes" class="nav-link" data-cursor="hover"><span class="nav-link-num">04</span> 笔记</a>
-      <a href="#contact" class="nav-link" data-cursor="hover"><span class="nav-link-num">05</span> 联系</a>
+      <a href="books.html" class="nav-link" data-cursor="hover"><span class="nav-link-num">05</span> 书单</a>
+      <a href="#contact" class="nav-link" data-cursor="hover"><span class="nav-link-num">06</span> 联系</a>
     </div>
     <div class="nav-menu-btn" id="navMenuBtn" data-cursor="hover">
       <span></span><span></span>
@@ -63,9 +64,10 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about" class="mobile-menu-link"><span>01</span>关于</a>
     <a href="#experience" class="mobile-menu-link"><span>02</span>经历</a>
-    <a href="#projects" class="mobile-menu-link"><span>03</span>作品</a>
+    <a href="works.html" class="mobile-menu-link"><span>03</span>作品</a>
     <a href="#notes" class="mobile-menu-link"><span>04</span>笔记</a>
-    <a href="#contact" class="mobile-menu-link"><span>05</span>联系</a>
+    <a href="books.html" class="mobile-menu-link"><span>05</span>书单</a>
+    <a href="#contact" class="mobile-menu-link"><span>06</span>联系</a>
   </div>
 
   <!-- Progress Bar -->
@@ -117,6 +119,19 @@
           </a>
         </div>
       </div>
+
+      <!-- 右侧作品预览：当前主推的作品，数据来自 content.js 的 heroFeature -->
+      <a href="#" class="hero-feature" id="heroFeature" data-cursor="view" target="_blank" rel="noopener noreferrer">
+        <div class="hero-feature-frame">
+          <img id="heroFeatureImg" src="" alt="" loading="eager">
+          <div class="hero-feature-shine"></div>
+        </div>
+        <div class="hero-feature-info">
+          <span class="hero-feature-label" id="heroFeatureLabel">FEATURED WORK</span>
+          <span class="hero-feature-title" id="heroFeatureTitle"></span>
+          <span class="hero-feature-arrow">↗</span>
+        </div>
+      </a>
 
       <div class="hero-scroll" id="heroScroll">
         <span>向下滚动</span>
@@ -228,6 +243,13 @@
 
         <div class="projects-grid" id="projectsGrid">
           <!-- 由 content.js 自动填充 -->
+        </div>
+
+        <div class="projects-more">
+          <a href="works.html" class="projects-more-link" data-cursor="hover">
+            <span>查看完整作品集 · 三个案例的详细过程</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
     </section>

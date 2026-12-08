@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书单 — 1peed</title>
+  <meta name="description" content="修养期间读过的书。心理、哲学、经济、历史、文学——读书是这段日子没停下的事。">
+  <meta property="og:title" content="书单 — 1peed">
+  <meta property="og:description" content="修养期间读过的书，按主题分类整理。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%234A7BA6'/></svg>">
+
+  <style>
+    .books-page {
+      padding-top: 120px;
+      padding-bottom: 6rem;
+      min-height: 100vh;
+      background: var(--bg-cream);
+    }
+
+    .books-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .books-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+      transition: color 0.3s var(--ease);
+    }
+    .books-back:hover { color: var(--accent); }
+
+    .books-page-header { margin-bottom: 3rem; }
+
+    .books-page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .books-page-title span { color: var(--accent); font-style: italic; }
+
+    .books-page-desc {
+      font-size: 1.0625rem;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    .books-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg-cream-2);
+      border-radius: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-mid);
+    }
+    .books-stat strong { font-size: 1.25rem; color: var(--accent); font-weight: 500; }
+
+    /* 分类锚点导航 */
+    .books-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 3.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--bg-cream-3);
+    }
+    .books-nav a {
+      font-size: 0.8125rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--bg-cream-3);
+      border-radius: 2rem;
+      transition: all 0.25s var(--ease);
+    }
+    .books-nav a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* 分类区块 */
+    .books-group { margin-bottom: 4rem; scroll-margin-top: 100px; }
+
+    .books-group-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .books-group-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .books-group-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin: 0;
+    }
+    .books-group-note {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .book-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--bg-cream-2);
+      border: 1px solid transparent;
+      border-radius: 0.6rem;
+      font-size: 0.9375rem;
+      color: var(--text-dark);
+      transition: all 0.25s var(--ease);
+    }
+    .book-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(26, 23, 20, 0.06);
+    }
+    .book-item::before {
+      content: '';
+      flex-shrink: 0;
+      width: 3px;
+      height: 1.1em;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.55;
+    }
+
+    @media (max-width: 600px) {
+      .books-group-head { flex-wrap: wrap; gap: 0.5rem; }
+      .books-group-note { margin-left: 0; width: 100%; }
+      .books-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="grain"></div>
+
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav-logo" data-cursor="hover"><span class="nav-logo-mark"></span></a>
+    <div class="nav-links">
+      <a href="index.html#about" class="nav-link" data-cursor="hover"><span class="nav-link-num">01</span> 关于</a>
+      <a href="index.html#experience" class="nav-link" data-cursor="hover"><span class="nav-link-num">02</span> 经历</a>
+      <a href="works.html" class="nav-link" data-cursor="hover"><span class="nav-link-num">03</span> 作品</a>
+      <a href="notes.html" class="nav-link" data-cursor="hover"><span class="nav-link-num">04</span> 笔记</a>
+      <a href="books.html" class="nav-link active" data-cursor="hover"><span class="nav-link-num">05</span> 书单</a>
+      <a href="index.html#contact" class="nav-link" data-cursor="hover"><span class="nav-link-num">06</span> 联系</a>
+    </div>
+    <div class="nav-menu-btn" id="navMenuBtn"><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#about" class="mobile-menu-link"><span>01</span>关于</a>
+    <a href="index.html#experience" class="mobile-menu-link"><span>02</span>经历</a>
+    <a href="works.html" class="mobile-menu-link"><span>03</span>作品</a>
+    <a href="notes.html" class="mobile-menu-link"><span>04</span>笔记</a>
+    <a href="books.html" class="mobile-menu-link"><span>05</span>书单</a>
+    <a href="index.html#contact" class="mobile-menu-link"><span>06</span>联系</a>
+  </div>
+
+  <section class="books-page">
+    <div class="books-container">
+      <a href="index.html" class="books-back" data-cursor="hover">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>返回首页</span>
+      </a>
+
+      <div class="books-page-header">
+        <h1 class="books-page-title">读过的<span>书</span></h1>
+        <p class="books-page-desc">修养身体和心灵的那段时间里，我没有停下看书。从心理、哲学到经济、历史——这些书陪我熬过了一段不太容易的日子，也慢慢重塑了我看世界的方式。</p>
+        <div class="books-stat"><strong id="booksCount">0</strong> 本 · <span id="booksCats">0</span> 个主题</div>
+      </div>
+
+      <nav class="books-nav" id="booksNav"></nav>
+
+      <div id="booksContent"></div>
+    </div>
+  </section>
+
+  <script src="content.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const groups = (typeof SITE !== 'undefined' && SITE.books) ? SITE.books : [];
+      const nav = document.getElementById('booksNav');
+      const content = document.getElementById('booksContent');
+
+      let total = 0;
+      groups.forEach(g => total += (g.books || []).length);
+      document.getElementById('booksCount').textContent = total;
+      document.getElementById('booksCats').textContent = groups.length;
+
+      nav.innerHTML = groups.map((g, i) =>
+        '<a href="#cat-' + i + '" data-cursor="hover">' + g.category + '</a>'
+      ).join('');
+
+      content.innerHTML = groups.map((g, i) =>
+        '<section class="books-group" id="cat-' + i + '">' +
+          '<div class="books-group-head">' +
+            '<span class="books-group-num">' + String(i + 1).padStart(2, '0') + ' /</span>' +
+            '<h2 class="books-group-title">' + g.category + '</h2>' +
+            '<span class="books-group-note">' + (g.note || '') + '</span>' +
+          '</div>' +
+          '<div class="books-grid">' +
+            (g.books || []).map(b => '<div class="book-item" data-cursor="hover">' + b + '</div>').join('') +
+          '</div>' +
+        '</section>'
+      ).join('');
+    })();
+  </script>
+</body>
+</html>
